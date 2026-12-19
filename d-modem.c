@@ -876,11 +876,14 @@ int main(int argc, char *argv[]) {
 	fd_set srset,seset;
 	int sret;
 
-	stmo.tv_sec = 0;
-	stmo.tv_usec = 2000;
-
 	while(1) {
 		//printf("loop?\n");
+
+		/* select() on Linux updates the timeout to the time not slept: set
+		   once before the loop, it is zero after the first timeout and the
+		   loop then never waits. Set it at every turn. */
+		stmo.tv_sec = 0;
+		stmo.tv_usec = 100000;
 
 		FD_ZERO(&srset);
 		FD_ZERO(&seset);
